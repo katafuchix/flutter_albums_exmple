@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/util/assets_data.dart';
 
@@ -20,7 +19,6 @@ class CustomAppBar extends StatelessWidget {
           Spacer(),
           IconButton(
             onPressed: () {
-              //GoRouter.of(context).push('/SearchView');
             },
             icon: Icon(FontAwesomeIcons.magnifyingGlass, size: 24),
           ),

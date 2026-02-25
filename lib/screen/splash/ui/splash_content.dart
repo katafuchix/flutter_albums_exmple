@@ -23,7 +23,7 @@ class SplashContentState extends State<SplashContent>
   }
 
   void GotoHomePage() {
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 2), () {
       GoRouter.of(context).pushReplacement('/HomeScreen');
     });
   }

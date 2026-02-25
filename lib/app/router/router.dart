@@ -7,23 +7,6 @@ abstract class Routers {
     routes: [
       GoRoute(path: '/', builder: (context, state) => SplashScreen()),
       GoRoute(path: '/HomeScreen', builder: (context, state) => HomeScreen()),
-      /*
-      // GoRoute(path: '/BookDetails', builder: (context, state) => BookDetailsView()),
-      GoRoute(
-        path: '/BookDetails',
-        builder: (context, state) => BlocProvider(
-          create: (context) => RelevantBoxCubit(getIt.get<HomeRepoImpl>()),
-          child: BookDetailsView(bookModel: state.extra as BookModel),
-        ),
-      ),
-      GoRoute(
-        path: '/SearchView',
-        builder: (context, state) => BlocProvider(
-          create: (context) =>
-              SearchCubit(searchImpl: getIt.get<searchRepoImpl>()),
-          child: SearchView(),
-        ),
-      ),         */
     ],
   );
 }
