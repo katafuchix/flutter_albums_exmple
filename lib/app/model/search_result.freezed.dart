@@ -12,7 +12,8 @@ part of 'search_result.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 SearchResult _$SearchResultFromJson(Map<String, dynamic> json) {
   return _SearchResult.fromJson(json);
@@ -20,9 +21,11 @@ SearchResult _$SearchResultFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SearchResult {
-  List<Book> get items => throw _privateConstructorUsedError;
-  String get kind => throw _privateConstructorUsedError;
-  String get totalItems => throw _privateConstructorUsedError;
+  // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
+  @JsonKey(name: 'Tracks')
+  List<Track> get tracks => throw _privateConstructorUsedError; // JSONの "Albums" キーを、Dartの albums プロパティに紐付ける
+  @JsonKey(name: 'Albums')
+  List<Album> get albums => throw _privateConstructorUsedError;
 
   /// Serializes this SearchResult to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -37,10 +40,14 @@ mixin _$SearchResult {
 /// @nodoc
 abstract class $SearchResultCopyWith<$Res> {
   factory $SearchResultCopyWith(
-          SearchResult value, $Res Function(SearchResult) then) =
-      _$SearchResultCopyWithImpl<$Res, SearchResult>;
+    SearchResult value,
+    $Res Function(SearchResult) then,
+  ) = _$SearchResultCopyWithImpl<$Res, SearchResult>;
   @useResult
-  $Res call({List<Book> items, String kind, String totalItems});
+  $Res call({
+    @JsonKey(name: 'Tracks') List<Track> tracks,
+    @JsonKey(name: 'Albums') List<Album> albums,
+  });
 }
 
 /// @nodoc
@@ -57,25 +64,20 @@ class _$SearchResultCopyWithImpl<$Res, $Val extends SearchResult>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? items = null,
-    Object? kind = null,
-    Object? totalItems = null,
-  }) {
-    return _then(_value.copyWith(
-      items: null == items
-          ? _value.items
-          : items // ignore: cast_nullable_to_non_nullable
-              as List<Book>,
-      kind: null == kind
-          ? _value.kind
-          : kind // ignore: cast_nullable_to_non_nullable
-              as String,
-      totalItems: null == totalItems
-          ? _value.totalItems
-          : totalItems // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  $Res call({Object? tracks = null, Object? albums = null}) {
+    return _then(
+      _value.copyWith(
+            tracks: null == tracks
+                ? _value.tracks
+                : tracks // ignore: cast_nullable_to_non_nullable
+                      as List<Track>,
+            albums: null == albums
+                ? _value.albums
+                : albums // ignore: cast_nullable_to_non_nullable
+                      as List<Album>,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -83,11 +85,15 @@ class _$SearchResultCopyWithImpl<$Res, $Val extends SearchResult>
 abstract class _$$SearchResultImplCopyWith<$Res>
     implements $SearchResultCopyWith<$Res> {
   factory _$$SearchResultImplCopyWith(
-          _$SearchResultImpl value, $Res Function(_$SearchResultImpl) then) =
-      __$$SearchResultImplCopyWithImpl<$Res>;
+    _$SearchResultImpl value,
+    $Res Function(_$SearchResultImpl) then,
+  ) = __$$SearchResultImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<Book> items, String kind, String totalItems});
+  $Res call({
+    @JsonKey(name: 'Tracks') List<Track> tracks,
+    @JsonKey(name: 'Albums') List<Album> albums,
+  });
 }
 
 /// @nodoc
@@ -95,63 +101,67 @@ class __$$SearchResultImplCopyWithImpl<$Res>
     extends _$SearchResultCopyWithImpl<$Res, _$SearchResultImpl>
     implements _$$SearchResultImplCopyWith<$Res> {
   __$$SearchResultImplCopyWithImpl(
-      _$SearchResultImpl _value, $Res Function(_$SearchResultImpl) _then)
-      : super(_value, _then);
+    _$SearchResultImpl _value,
+    $Res Function(_$SearchResultImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of SearchResult
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? items = null,
-    Object? kind = null,
-    Object? totalItems = null,
-  }) {
-    return _then(_$SearchResultImpl(
-      items: null == items
-          ? _value._items
-          : items // ignore: cast_nullable_to_non_nullable
-              as List<Book>,
-      kind: null == kind
-          ? _value.kind
-          : kind // ignore: cast_nullable_to_non_nullable
-              as String,
-      totalItems: null == totalItems
-          ? _value.totalItems
-          : totalItems // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? tracks = null, Object? albums = null}) {
+    return _then(
+      _$SearchResultImpl(
+        tracks: null == tracks
+            ? _value._tracks
+            : tracks // ignore: cast_nullable_to_non_nullable
+                  as List<Track>,
+        albums: null == albums
+            ? _value._albums
+            : albums // ignore: cast_nullable_to_non_nullable
+                  as List<Album>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$SearchResultImpl implements _SearchResult {
-  const _$SearchResultImpl(
-      {required final List<Book> items,
-      required this.kind,
-      required this.totalItems})
-      : _items = items;
+  const _$SearchResultImpl({
+    @JsonKey(name: 'Tracks') required final List<Track> tracks,
+    @JsonKey(name: 'Albums') required final List<Album> albums,
+  }) : _tracks = tracks,
+       _albums = albums;
 
   factory _$SearchResultImpl.fromJson(Map<String, dynamic> json) =>
       _$$SearchResultImplFromJson(json);
 
-  final List<Book> _items;
+  // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
+  final List<Track> _tracks;
+  // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
   @override
-  List<Book> get items {
-    if (_items is EqualUnmodifiableListView) return _items;
+  @JsonKey(name: 'Tracks')
+  List<Track> get tracks {
+    if (_tracks is EqualUnmodifiableListView) return _tracks;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_items);
+    return EqualUnmodifiableListView(_tracks);
+  }
+
+  // JSONの "Albums" キーを、Dartの albums プロパティに紐付ける
+  final List<Album> _albums;
+  // JSONの "Albums" キーを、Dartの albums プロパティに紐付ける
+  @override
+  @JsonKey(name: 'Albums')
+  List<Album> get albums {
+    if (_albums is EqualUnmodifiableListView) return _albums;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_albums);
   }
 
   @override
-  final String kind;
-  @override
-  final String totalItems;
-
-  @override
   String toString() {
-    return 'SearchResult(items: $items, kind: $kind, totalItems: $totalItems)';
+    return 'SearchResult(tracks: $tracks, albums: $albums)';
   }
 
   @override
@@ -159,16 +169,17 @@ class _$SearchResultImpl implements _SearchResult {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SearchResultImpl &&
-            const DeepCollectionEquality().equals(other._items, _items) &&
-            (identical(other.kind, kind) || other.kind == kind) &&
-            (identical(other.totalItems, totalItems) ||
-                other.totalItems == totalItems));
+            const DeepCollectionEquality().equals(other._tracks, _tracks) &&
+            const DeepCollectionEquality().equals(other._albums, _albums));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType,
-      const DeepCollectionEquality().hash(_items), kind, totalItems);
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_tracks),
+    const DeepCollectionEquality().hash(_albums),
+  );
 
   /// Create a copy of SearchResult
   /// with the given fields replaced by the non-null parameter values.
@@ -180,27 +191,26 @@ class _$SearchResultImpl implements _SearchResult {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SearchResultImplToJson(
-      this,
-    );
+    return _$$SearchResultImplToJson(this);
   }
 }
 
 abstract class _SearchResult implements SearchResult {
-  const factory _SearchResult(
-      {required final List<Book> items,
-      required final String kind,
-      required final String totalItems}) = _$SearchResultImpl;
+  const factory _SearchResult({
+    @JsonKey(name: 'Tracks') required final List<Track> tracks,
+    @JsonKey(name: 'Albums') required final List<Album> albums,
+  }) = _$SearchResultImpl;
 
   factory _SearchResult.fromJson(Map<String, dynamic> json) =
       _$SearchResultImpl.fromJson;
 
+  // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
   @override
-  List<Book> get items;
+  @JsonKey(name: 'Tracks')
+  List<Track> get tracks; // JSONの "Albums" キーを、Dartの albums プロパティに紐付ける
   @override
-  String get kind;
-  @override
-  String get totalItems;
+  @JsonKey(name: 'Albums')
+  List<Album> get albums;
 
   /// Create a copy of SearchResult
   /// with the given fields replaced by the non-null parameter values.

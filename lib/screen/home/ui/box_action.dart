@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/model/book.dart';
+import '../../../app/model/track.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/util/launch_url.dart';
 
 class BoxAction extends StatelessWidget {
-  const BoxAction({super.key, required this.book});
+  const BoxAction({super.key, required this.track});
 
-  final Book book;
+  final Track track;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class BoxAction extends StatelessWidget {
         Expanded(
           child: customButton(
             onPressed: () {
-              launUrl(context, book.volumeInfo?.previewLink);
+              launUrl(context, track.trackArtWork);
             },
             BakgroundColor: Color(0xffEF8262),
             BorderR: BorderRadius.only(
@@ -35,7 +35,7 @@ class BoxAction extends StatelessWidget {
               topRight: Radius.circular(16),
             ),
             TextColor: Colors.white,
-            text: AvailableLink(book),
+            text: AvailableLink(track),
             sized: 18,
           ),
         ),
@@ -44,8 +44,8 @@ class BoxAction extends StatelessWidget {
   }
 }
 
-String AvailableLink(Book bookModel) {
-  if (bookModel.volumeInfo?.previewLink == null) {
+String AvailableLink(Track track) {
+  if (track.trackArtWork == "") {
     return "Not Available";
   } else {
     return "Preview";

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../../app/model/book.dart';
+import '../../../app/model/track.dart';
 
 part 'best_seller_books_state.freezed.dart';
 
@@ -17,13 +17,10 @@ sealed class ScreenState with _$ScreenState {
 
   const factory ScreenState.loading() = ScreenLoading;
 
-  const factory ScreenState.success({
-    required List<Book> results,
-  }) = ScreenSuccess;
+  const factory ScreenState.success({required List<Track> results}) =
+      ScreenSuccess;
 
-  const factory ScreenState.error({
-    required String message,
-  }) = ScreenError;
+  const factory ScreenState.error({required String message}) = ScreenError;
 }
 
 @freezed

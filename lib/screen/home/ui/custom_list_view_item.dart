@@ -11,12 +11,13 @@ class Customlistviewitem extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: AspectRatio(
-          aspectRatio: 2.7 / 4, //2.7 / 4
-          child: CachedNetworkImage(
-            imageUrl: imagUrl,
-            fit: BoxFit.fill,
-            errorWidget: (context, url, error) => Icon(Icons.error),
-          )),
+        aspectRatio: 2.7 / 4, //2.7 / 4
+        child: CachedNetworkImage(
+          imageUrl: imagUrl,
+          fit: BoxFit.cover,
+          errorWidget: (context, url, error) => Icon(Icons.error),
+        ),
+      ),
     );
   }
 }

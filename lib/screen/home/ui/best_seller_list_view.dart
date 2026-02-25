@@ -15,48 +15,24 @@ class ListViewBestSeller extends StatelessWidget {
     return BlocBuilder<BestSellerBooksCubit, BestSellerBooksState>(
       builder: (context, state) {
         return state.screen.when(
-            initial: () => const CustomLoadingIndicator(),
-            loading: () => const CustomLoadingIndicator(),
-            // Listener が Loading を出すので空でOK
-            error: (message) => Center(
-                  child: CustomErrorWidget(errMessage: message),
-                ),
-            success: (results) => ListView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  itemCount: results.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: BestSellerListViewItem(
-                        book: results[index],
-                      ),
-                    );
-                  },
-                ));
-        /*
-        if (state is BestSellerBooksSuccess) {
-          return ListView.builder(
+          initial: () => const CustomLoadingIndicator(),
+          loading: () => const CustomLoadingIndicator(),
+          // Listener が Loading を出すので空でOK
+          error: (message) =>
+              Center(child: CustomErrorWidget(errMessage: message)),
+          success: (results) => ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
             shrinkWrap: true,
-            itemCount: state.books.length,
+            itemCount: results.length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
-                child: BestSellerListViewItem(
-                  book: state.books[index],
-                ),
+                child: BestSellerListViewItem(track: results[index]),
               );
             },
-          );
-        } else if (state is BestSellerBooksFailure) {
-          return CustomErrorWidget(errMessage: state.message);
-        } else {
-          return const CustomLoadingIndicator();
-        }
-      }, */
+          ),
+        );
       },
     );
   }

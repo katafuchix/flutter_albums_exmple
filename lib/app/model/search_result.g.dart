@@ -8,16 +8,13 @@ part of 'search_result.dart';
 
 _$SearchResultImpl _$$SearchResultImplFromJson(Map<String, dynamic> json) =>
     _$SearchResultImpl(
-      items: (json['items'] as List<dynamic>)
-          .map((e) => Book.fromJson(e as Map<String, dynamic>))
+      tracks: (json['Tracks'] as List<dynamic>)
+          .map((e) => Track.fromJson(e as Map<String, dynamic>))
           .toList(),
-      kind: json['kind'] as String,
-      totalItems: json['totalItems'] as String,
+      albums: (json['Albums'] as List<dynamic>)
+          .map((e) => Album.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$SearchResultImplToJson(_$SearchResultImpl instance) =>
-    <String, dynamic>{
-      'items': instance.items,
-      'kind': instance.kind,
-      'totalItems': instance.totalItems,
-    };
+    <String, dynamic>{'Tracks': instance.tracks, 'Albums': instance.albums};

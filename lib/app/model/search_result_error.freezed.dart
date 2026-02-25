@@ -12,7 +12,8 @@ part of 'search_result_error.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 SearchResultError _$SearchResultErrorFromJson(Map<String, dynamic> json) {
   return _SearchResultError.fromJson(json);
@@ -35,8 +36,9 @@ mixin _$SearchResultError {
 /// @nodoc
 abstract class $SearchResultErrorCopyWith<$Res> {
   factory $SearchResultErrorCopyWith(
-          SearchResultError value, $Res Function(SearchResultError) then) =
-      _$SearchResultErrorCopyWithImpl<$Res, SearchResultError>;
+    SearchResultError value,
+    $Res Function(SearchResultError) then,
+  ) = _$SearchResultErrorCopyWithImpl<$Res, SearchResultError>;
   @useResult
   $Res call({String message});
 }
@@ -55,24 +57,26 @@ class _$SearchResultErrorCopyWithImpl<$Res, $Val extends SearchResultError>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_value.copyWith(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  $Res call({Object? message = null}) {
+    return _then(
+      _value.copyWith(
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$SearchResultErrorImplCopyWith<$Res>
     implements $SearchResultErrorCopyWith<$Res> {
-  factory _$$SearchResultErrorImplCopyWith(_$SearchResultErrorImpl value,
-          $Res Function(_$SearchResultErrorImpl) then) =
-      __$$SearchResultErrorImplCopyWithImpl<$Res>;
+  factory _$$SearchResultErrorImplCopyWith(
+    _$SearchResultErrorImpl value,
+    $Res Function(_$SearchResultErrorImpl) then,
+  ) = __$$SearchResultErrorImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String message});
@@ -82,23 +86,24 @@ abstract class _$$SearchResultErrorImplCopyWith<$Res>
 class __$$SearchResultErrorImplCopyWithImpl<$Res>
     extends _$SearchResultErrorCopyWithImpl<$Res, _$SearchResultErrorImpl>
     implements _$$SearchResultErrorImplCopyWith<$Res> {
-  __$$SearchResultErrorImplCopyWithImpl(_$SearchResultErrorImpl _value,
-      $Res Function(_$SearchResultErrorImpl) _then)
-      : super(_value, _then);
+  __$$SearchResultErrorImplCopyWithImpl(
+    _$SearchResultErrorImpl _value,
+    $Res Function(_$SearchResultErrorImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of SearchResultError
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$SearchResultErrorImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? message = null}) {
+    return _then(
+      _$SearchResultErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -137,13 +142,13 @@ class _$SearchResultErrorImpl implements _SearchResultError {
   @pragma('vm:prefer-inline')
   _$$SearchResultErrorImplCopyWith<_$SearchResultErrorImpl> get copyWith =>
       __$$SearchResultErrorImplCopyWithImpl<_$SearchResultErrorImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SearchResultErrorImplToJson(
-      this,
-    );
+    return _$$SearchResultErrorImplToJson(this);
   }
 }
 

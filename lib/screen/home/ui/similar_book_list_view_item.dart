@@ -18,24 +18,20 @@ class SimilarBookListViewItem extends StatelessWidget {
           initial: () => const CustomLoadingIndicator(),
           loading: () => const CustomLoadingIndicator(),
           // Listener が Loading を出すので空でOK
-          error: (message) => Center(
-            child: CustomErrorWidget(errMessage: message),
-          ),
+          error: (message) =>
+              Center(child: CustomErrorWidget(errMessage: message)),
           success: (results) => SizedBox(
             height: MediaQuery.of(context).size.height * .15,
             child: ListView.builder(
-                itemCount: results.length,
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: Customlistviewitem(
-                      imagUrl:
-                          results[index].volumeInfo?.imageLinks?.thumbnail ??
-                              '',
-                    ),
-                  );
-                }),
+              itemCount: results.length,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  child: Customlistviewitem(imagUrl: results[index].name),
+                );
+              },
+            ),
           ),
         );
         /*

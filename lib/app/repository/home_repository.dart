@@ -1,7 +1,10 @@
-import '../model/book.dart';
+import '../model/track.dart';
+import '../model/album.dart';
 
 abstract class HomeRepository {
-  Future<List<Book>> fetchBestSellerBooks();
-  Future<List<Book>> fetchFeaturedBooks();
-  Future<List<Book>> fetchReleventBook({required String category});
+  Future<List<Track>> fetchBestSellerBooks();
+
+  Future<List<Album>> fetchFeaturedBooks();
+
+  Future<List<Album>> fetchReleventBook({required String category});
 }

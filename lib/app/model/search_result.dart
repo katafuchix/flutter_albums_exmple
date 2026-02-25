@@ -1,17 +1,22 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'book.dart';
+import 'track.dart';
+import 'album.dart';
 
 part 'search_result.freezed.dart';
+
 part 'search_result.g.dart';
 
 @freezed
-class SearchResult  with _$SearchResult {
+class SearchResult with _$SearchResult {
   const factory SearchResult({
-    required List<Book> items,
-    required String kind,
-    required String totalItems,
+    // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
+    @JsonKey(name: 'Tracks') required List<Track> tracks,
+
+    // JSONの "Albums" キーを、Dartの albums プロパティに紐付ける
+    @JsonKey(name: 'Albums') required List<Album> albums,
   }) = _SearchResult;
 
-  factory SearchResult.fromJson(Map<String,dynamic> json) => _$SearchResultFromJson(json);
+  factory SearchResult.fromJson(Map<String, dynamic> json) =>
+      _$SearchResultFromJson(json);
 }

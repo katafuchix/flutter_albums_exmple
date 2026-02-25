@@ -18,46 +18,20 @@ class FeaturedBookListView extends StatelessWidget {
           initial: () => const CustomLoadingIndicator(),
           loading: () => const CustomLoadingIndicator(),
           // Listener が Loading を出すので空でOK
-          error: (message) => Center(
-            child: CustomErrorWidget(errMessage: message),
-          ),
+          error: (message) =>
+              Center(child: CustomErrorWidget(errMessage: message)),
           success: (results) => SizedBox(
             height: MediaQuery.of(context).size.height * .3,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: 10,
+              itemCount: results.length,
               itemBuilder: (context, index) => Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: Customlistviewitem(
-                  imagUrl: results[index].volumeInfo?.imageLinks?.thumbnail ??
-                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPhmroeXSi_DRPRlVDOm3inxaKaMTRngTGGw&s',
-                ),
+                child: Customlistviewitem(imagUrl: results[index].albumArtWork),
               ),
             ),
           ),
         );
-        /*
-        if (state is FeaturedBooksSuccess) {
-          return SizedBox(
-            height: MediaQuery.of(context).size.height * .3,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: 10,
-              itemBuilder: (context, index) => Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: Customlistviewitem(
-                  imagUrl: state
-                          .books[index].volumeInfo.imageLinks?.thumbnail ??
-                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPhmroeXSi_DRPRlVDOm3inxaKaMTRngTGGw&s',
-                ),
-              ),
-            ),
-          );
-        } else if (state is FeaturedBooksFailure) {
-          return CustomErrorWidget(errMessage: state.message);
-        } else {
-          return const Center(child: CircularProgressIndicator());
-        }  */
       },
     );
   }
