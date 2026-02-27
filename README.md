@@ -1,6 +1,9 @@
 # flutter_albums_exmple
 
-A new Flutter project.
+- HTTP Json Parse
+- Cubit structure
+- Code generation 
+- Injection by get_id, injection
 
 <img src="https://github.com/user-attachments/assets/c2930af5-660b-46de-8ab2-19b984091284" width="240">
 
