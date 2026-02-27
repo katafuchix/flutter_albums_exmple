@@ -6,10 +6,8 @@ part of 'search_result_error.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SearchResultErrorImpl _$$SearchResultErrorImplFromJson(
-  Map<String, dynamic> json,
-) => _$SearchResultErrorImpl(message: json['message'] as String);
+_SearchResultError _$SearchResultErrorFromJson(Map<String, dynamic> json) =>
+    _SearchResultError(message: json['message'] as String);
 
-Map<String, dynamic> _$$SearchResultErrorImplToJson(
-  _$SearchResultErrorImpl instance,
-) => <String, dynamic>{'message': instance.message};
+Map<String, dynamic> _$SearchResultErrorToJson(_SearchResultError instance) =>
+    <String, dynamic>{'message': instance.message};

@@ -4,7 +4,7 @@ import '../../../app/model/album.dart';
 part 'featured_books_state.freezed.dart';
 
 @freezed
-class FeaturedBooksState with _$FeaturedBooksState {
+abstract class FeaturedBooksState with _$FeaturedBooksState {
   const factory FeaturedBooksState({
     @Default(ScreenState.initial()) ScreenState screen,
     @Default(DialogState.idle()) DialogState dialog,

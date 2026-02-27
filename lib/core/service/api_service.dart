@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 
+@singleton
 class ApiService {
   final _basUrl =
       "https://gist.githubusercontent.com/katafuchix/e7f68fd8bde63f54b1eed2c7cf08fa38/raw/3f602bc12d04f61e742953fc53a2170f477d6ca7/";

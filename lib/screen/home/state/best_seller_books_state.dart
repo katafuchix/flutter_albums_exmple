@@ -4,7 +4,7 @@ import '../../../app/model/track.dart';
 part 'best_seller_books_state.freezed.dart';
 
 @freezed
-class BestSellerBooksState with _$BestSellerBooksState {
+abstract class BestSellerBooksState with _$BestSellerBooksState {
   const factory BestSellerBooksState({
     @Default(ScreenState.initial()) ScreenState screen,
     @Default(DialogState.idle()) DialogState dialog,

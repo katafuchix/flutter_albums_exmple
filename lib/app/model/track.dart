@@ -6,7 +6,7 @@ part 'track.g.dart';
 
 @freezed
 //@JsonSerializable(fieldRename: FieldRename.snake)
-class Track with _$Track {
+abstract class Track with _$Track {
   const factory Track({
     required String id,
     required String name,

@@ -6,7 +6,7 @@ part 'album.g.dart';
 
 @freezed
 //@JsonSerializable(fieldRename: FieldRename.snake)
-class Album with _$Album {
+abstract class Album with _$Album {
   const factory Album({
     required String id,
     required String name,

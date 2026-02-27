@@ -8,7 +8,7 @@ part 'search_result.freezed.dart';
 part 'search_result.g.dart';
 
 @freezed
-class SearchResult with _$SearchResult {
+abstract class SearchResult with _$SearchResult {
   const factory SearchResult({
     // JSONの "Tracks" キーを、Dartの tracks プロパティに紐付ける
     @JsonKey(name: 'Tracks') required List<Track> tracks,

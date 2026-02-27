@@ -4,7 +4,7 @@ import '../../../app/model/album.dart';
 part 'relevant_box_state.freezed.dart';
 
 @freezed
-class RelevantBoxState with _$RelevantBoxState {
+abstract class RelevantBoxState with _$RelevantBoxState {
   const factory RelevantBoxState({
     @Default(ScreenState.initial()) ScreenState screen,
     @Default(DialogState.idle()) DialogState dialog,

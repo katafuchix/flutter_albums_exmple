@@ -6,8 +6,8 @@ part of 'search_result.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$SearchResultImpl _$$SearchResultImplFromJson(Map<String, dynamic> json) =>
-    _$SearchResultImpl(
+_SearchResult _$SearchResultFromJson(Map<String, dynamic> json) =>
+    _SearchResult(
       tracks: (json['Tracks'] as List<dynamic>)
           .map((e) => Track.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -16,5 +16,5 @@ _$SearchResultImpl _$$SearchResultImplFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$$SearchResultImplToJson(_$SearchResultImpl instance) =>
+Map<String, dynamic> _$SearchResultToJson(_SearchResult instance) =>
     <String, dynamic>{'Tracks': instance.tracks, 'Albums': instance.albums};

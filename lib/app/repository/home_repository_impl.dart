@@ -1,11 +1,14 @@
 import 'dart:convert';
 
+import 'package:injectable/injectable.dart';
+
 import '../../core/service/api_service.dart';
 import 'home_repository.dart';
 import '../model/search_result.dart';
 import '../model/track.dart';
 import '../model/album.dart';
 
+@Injectable(as: HomeRepository)
 class HomeRepositoryImpl implements HomeRepository {
   final ApiService _apiService;
 

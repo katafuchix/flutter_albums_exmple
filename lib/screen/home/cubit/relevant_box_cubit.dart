@@ -1,15 +1,19 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import '../../../app/repository/home_repository.dart';
 import '../state/relevant_box_state.dart';
 
+@injectable
 class RelevantBoxCubit extends Cubit<RelevantBoxState> {
   final HomeRepository _repository;
 
   RelevantBoxCubit(this._repository)
-      : super(const RelevantBoxState(
+    : super(
+        const RelevantBoxState(
           screen: ScreenState.initial(),
           dialog: DialogState.idle(),
-        ));
+        ),
+      );
 
   // 検索実行
   Future<void> fetchRelevantBooks({required String category}) async {
@@ -21,20 +25,12 @@ class RelevantBoxCubit extends Cubit<RelevantBoxState> {
       final results = await _repository.fetchReleventBook(category: category);
 
       if (results.isEmpty) {
-        emit(state.copyWith(
-          screen: ScreenState.error(
-            message: '結果なし',
-          ),
-        ));
+        emit(state.copyWith(screen: ScreenState.error(message: '結果なし')));
       } else {
-        emit(state.copyWith(
-          screen: ScreenState.success(results: results),
-        ));
+        emit(state.copyWith(screen: ScreenState.success(results: results)));
       }
     } catch (e) {
-      emit(state.copyWith(
-        screen: ScreenState.error(message: e.toString()),
-      ));
+      emit(state.copyWith(screen: ScreenState.error(message: e.toString())));
     }
   }
 }

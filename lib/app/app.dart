@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../injection.dart';
 import 'repository/home_repository.dart';
 import 'repository/home_repository_impl.dart';
 import 'package:get_it/get_it.dart';
@@ -19,16 +20,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  late GetIt locator;
-
   @override
   void initState() {
-    locator = GetIt.instance;
-
-    locator.registerSingleton<ApiService>(ApiService(dio: Dio()));
-
-    locator.registerSingleton<HomeRepository>(
-        HomeRepositoryImpl(locator.get<ApiService>()));
     super.initState();
   }
 
